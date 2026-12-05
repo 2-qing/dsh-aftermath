@@ -171,3 +171,19 @@ test('meta 计数器进 payload：纯只读回合也能区分「跑过但没明�
   assert.equal(payload.meta.turnsToday, 3);
   assert.equal(payload.meta.turnsTotal, 5);
 });
+
+test('权限类命令进面板计数：0 条变更也能看出动过权限', () => {
+  const payload = buildPanelPayload({
+    records: [
+      record({
+        calls: [
+          { name: 'bash', verb: 'attrib', mutating: true, excerpt: 'attrib +h Desktop\a.txt', paths: [] },
+          { name: 'bash', verb: 'ls', mutating: false, excerpt: 'ls', paths: [] },
+        ],
+      }),
+    ],
+    roots: [{ id: 'desktop', path: win(HOME, 'Desktop'), exists: true }],
+    config: { maskHome: false },
+  });
+  assert.equal(payload.turns[0].permission, 1);
+});

@@ -529,3 +529,36 @@ test('被删条目带回收站标注：表格打标 + 图例写出三态', () =>
   assert.match(text, /回收站可恢复/);
   assert.match(text, /不在回收站/);
 });
+
+test('只动了权限的回合：零变更也要写明动过权限类命令', () => {
+  const text = renderTurnReport(
+    record({
+      calls: [
+        {
+          name: 'bash',
+          verb: 'icacls',
+          mutating: true,
+          excerpt: 'icacls Desktop /setintegritylevel L',
+          paths: [ROOT],
+        },
+      ],
+    }),
+    { maskHome: false, symptoms: false },
+  );
+  assert.match(text, /权限、所有权或属性类命令/);
+  assert.match(text, /不代表没动过权限/);
+  assert.match(text, /`icacls`/);
+});
+
+test('权限类命令藏在脚本宿主里（verb 不是 icacls）也能从命令原文认出来', () => {
+  const text = renderTurnReport(
+    record({
+      calls: [
+        { name: 'bash', verb: 'pwsh', mutating: true, excerpt: 'pwsh -c "takeown /f C:\Users\Me\Desktop /r"', paths: [] },
+      ],
+    }),
+    { maskHome: false, symptoms: false },
+  );
+  assert.match(text, /## 权限、所有权与属性类命令/);
+  assert.match(text, /takeown/);
+});
