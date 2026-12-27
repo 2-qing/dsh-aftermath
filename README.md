@@ -122,7 +122,7 @@ dsh plugin --profile <你的 profile> add github:2-qing/dsh-aftermath
 
 **方式三（本地加载）**：在界面中依次点击 **Plugins → Add plugin → 选择本地插件目录**。
 
-> 环境要求：DSH `>=0.2.2-0 <0.3.0`，Node.js `>=22.12.0`。
+> 环境要求：DSH `>=0.2.2-0 <0.5.0`，Node.js `>=22.12.0`。
 
 ## 配置说明
 
